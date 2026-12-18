@@ -1,9 +1,10 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/movie.dart';
 import '../services/movie_service.dart';
 import '../widgets/movie_card.dart';
 import 'favorites_page.dart';
+import 'discover_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -14,8 +15,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final MovieService _service = MovieService();
-  final TextEditingController _searchController =
-      TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   late Future<List<Movie>> _moviesFuture;
   bool _isSearching = false;
@@ -61,15 +61,26 @@ class _HomePageState extends State<HomePage> {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         actions: [
+          // Tombol Discover Movies
+          IconButton(
+            tooltip: 'Jelajahi Genre',
+            icon: const Icon(Icons.explore),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const DiscoverPage()),
+              );
+            },
+          ),
+
+          // Tombol Film Favorit
           IconButton(
             tooltip: 'Film Favorit',
             icon: const Icon(Icons.favorite),
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const FavoritesPage(),
-                ),
+                MaterialPageRoute(builder: (context) => const FavoritesPage()),
               );
             },
           ),
@@ -100,10 +111,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
                 Expanded(
@@ -128,11 +136,8 @@ class _HomePageState extends State<HomePage> {
             child: FutureBuilder<List<Movie>>(
               future: _moviesFuture,
               builder: (context, snapshot) {
-                if (snapshot.connectionState ==
-                    ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 if (snapshot.hasError) {
@@ -142,10 +147,7 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
-                            Icons.error_outline,
-                            size: 48,
-                          ),
+                          const Icon(Icons.error_outline, size: 48),
                           const SizedBox(height: 12),
                           const Text(
                             'Film gagal dimuat.',
@@ -182,9 +184,7 @@ class _HomePageState extends State<HomePage> {
                 final movies = snapshot.data ?? [];
 
                 if (movies.isEmpty) {
-                  return const Center(
-                    child: Text('Film tidak ditemukan.'),
-                  );
+                  return const Center(child: Text('Film tidak ditemukan.'));
                 }
 
                 return ListView.builder(

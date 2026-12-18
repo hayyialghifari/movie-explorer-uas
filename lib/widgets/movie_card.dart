@@ -95,9 +95,7 @@ class MovieCard extends StatelessWidget {
                               isFavorite
                                   ? Icons.favorite
                                   : Icons.favorite_border,
-                              color: isFavorite
-                                  ? Colors.red
-                                  : null,
+                              color: isFavorite ? Colors.red : null,
                             ),
                             onPressed: () {
                               FavoriteStore.instance
